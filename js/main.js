@@ -541,5 +541,7 @@ const contact = () => {
   });
 };
 
+// Footer: keeps the copyright year current.
+$('[data-year]').textContent = new Date().getFullYear();
 $$('[data-tab^="pain-"]').forEach((b, i) => b.addEventListener('click', () => show('pain', i)));
 [hero, stats, cases, words, process, contact].forEach((start) => start());
