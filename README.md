@@ -28,6 +28,8 @@ Then open http://localhost:8000. Use a local server instead of opening `index.ht
 
 Animations respect the visitor's "reduce motion" setting. The contact form sends the brief through Formspree (the endpoint is the form's `action` in `index.html`).
 
+When you change `css/style.css` or `js/main.js`, change the `?v=` value on both links in `index.html`, so returning visitors don't get a cached copy.
+
 ## Author
 
 [GitHub](https://github.com/mricanho) · [LinkedIn](https://www.linkedin.com/in/mricanho/)
