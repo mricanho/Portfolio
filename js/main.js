@@ -484,7 +484,7 @@ const process = () => {
   ro.observe(w);
 };
 
-// Contact: remembers the chosen problem and opens a ready-to-send email.
+// Contact: remembers the chosen problem and sends the brief through Formspree.
 const contact = () => {
   const form = $('[data-contact]'),
     needs = $$('[data-need]', form),
@@ -505,22 +505,39 @@ const contact = () => {
       picked.hidden = false;
     }),
   );
-  form.addEventListener('submit', (e) => {
+  const status = $('[data-status]', form),
+    button = $('[type="submit"]', form),
+    label = button.textContent;
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const f = new FormData(form),
+    if (button.disabled) return;
+    const data = new FormData(form),
       need = $('.need.on', form).dataset.need;
-    const lines = [
-      ...(said ? [`The problem: ${said}`] : []),
-      `What I need: ${need}`,
-      '',
-      f.get('message'),
-      '',
-      f.get('name'),
-      f.get('email'),
-    ];
-    window.location.href = `mailto:mricanho@gmail.com?subject=${encodeURIComponent(`Project brief: ${need}`)}&body=${encodeURIComponent(lines.join('\r\n'))}`;
-    $('[data-status]', form).textContent =
-      'Your email app should be open. If it isn’t, write to mricanho@gmail.com.';
+    data.set('need', need);
+    if (said) data.set('problem', said);
+    data.set('_subject', `Project brief: ${need}`);
+    button.disabled = true;
+    button.textContent = 'Sending…';
+    status.textContent = '';
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: data,
+        headers: { Accept: 'application/json' },
+      });
+      if (!res.ok) throw new Error(`Form service answered ${res.status}`);
+      form.reset();
+      said = '';
+      picked.hidden = true;
+      choose(needs[0].dataset.need);
+      status.textContent = 'Got it, thank you. I’ll reply in less than 12 hours.';
+    } catch {
+      status.textContent =
+        'That didn’t send. Please try again, or write to mricanho@gmail.com. Your text is still here.';
+    } finally {
+      button.disabled = false;
+      button.textContent = label;
+    }
   });
 };
 

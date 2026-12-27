@@ -26,7 +26,7 @@ Then open http://localhost:8000. Use a local server instead of opening `index.ht
 | `assets/` | Fonts, logos, photo and social image |
 | `dist/assets/Resume.pdf` | The résumé that the site links to |
 
-Animations respect the visitor's "reduce motion" setting. The contact form opens the visitor's email app with the brief already written.
+Animations respect the visitor's "reduce motion" setting. The contact form sends the brief through Formspree (the endpoint is the form's `action` in `index.html`).
 
 ## Author
 

@@ -2359,6 +2359,10 @@ textarea:focus {
   font-size: 17px;
   cursor: pointer;
 }
+.contact-button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
 .contact-text {
   margin: 0;
   font-size: 14px;
