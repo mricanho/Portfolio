@@ -1,44 +1,35 @@
-# Portfolio
+# miguelricano.me
 
-This is my personal portfolio, using vanilla Javascript and HTML/CSS, with bulma as a framework.
+Personal site of Miguel Ricaño, senior full-stack engineer and Shopify expert for hire.
 
-Totally responsive.
-![screenshot](assets/screen.jpeg)
+Plain HTML, CSS and JavaScript. No build step and no dependencies.
 
-## Live Web
+**Live:** https://miguelricano.me
 
-[Live Web](https://miguelricano.me)
+## Run it locally
 
-## Built With
-
-- JavaScript
-- HTML
-- CSS
-- Bulma
-
-## How to start the project from your Local environment
-
-- Open your terminal and cd where you want to store the project
-- To clone the repository run the following command:
 ```bash
 git clone https://github.com/mricanho/Portfolio.git
+cd Portfolio
+python3 -m http.server 8000
 ```
-- Go to the root and select index.html, now Open the live server on your VScode `Alt + L` then `Alt + o`
+
+Then open http://localhost:8000. Use a local server instead of opening `index.html` directly, because the logos load from `assets/logos.svg`.
+
+## Where things are
+
+| Path | What it holds |
+| --- | --- |
+| `index.html` | All the content |
+| `css/style.css` | Styles, grouped by section |
+| `js/main.js` | Animations, tabs, before/after line and contact form |
+| `assets/` | Fonts, logos, photo and social image |
+| `dist/assets/Resume.pdf` | The résumé that the site links to |
+
+Animations respect the visitor's "reduce motion" setting. The contact form sends the brief through Formspree (the endpoint is the form's `action` in `index.html`).
 
 ## Author
 
-👤 **Miguel Ricaño**
+[GitHub](https://github.com/mricanho) · [LinkedIn](https://www.linkedin.com/in/mricanho/)
 
-- Github: [@mricanho](https://github.com/mricanho)
-- Linkedin: [Miguel Ricaño](https://www.linkedin.com/in/mricanho/)
-
-## 🤝 Contributing
-
-Contributions, issues, and feature requests are welcome!
-
-## Show your support
-
-Give a star if you :star: like this project!
-
-
-This project is [MIT](LICENSE) licensed.
+[MIT](LICENSE) licensed. Company logos belong to their owners.
